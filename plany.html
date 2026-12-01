@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tréninkové plány pro běh: Od prvních 5 km po 10 km závod.">
+  <title>Běžecký Průvodce | Tréninkové plány</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Hlavička webu a hlavní navigace -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="images/logo.svg" alt="Logo Běžecký Průvodce" width="40" height="40">
+        <span>Běžecký Průvodce</span>
+      </a>
+      <nav aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="plany.html" class="active">Tréninkové plány</a></li>
+          <li><a href="technika.html">Technika</a></li>
+          <li><a href="kalkulacka.html">Kalkulačka tempa</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Tréninkové plány a doporučení -->
+  <div class="layout-container">
+    <!-- Výběr a přehled plánů -->
+    <main class="page-block">
+      <h1>Běžecké tréninkové plány</h1>
+      <p>Vyberte si plán odpovídající vaší aktuální výkonnosti. Pro filtrování můžete využít tlačítka níže (při vypnutém JavaScriptu zůstávají přehledně zobrazeny všechny plány pod sebou):</p>
+
+      <div class="filter-buttons">
+        <button type="button" id="btn-filter-all" class="btn-secondary active" onclick="filterPlans('all')">Všechny plány</button>
+        <button type="button" id="btn-filter-zacatecnik" class="btn-secondary" onclick="filterPlans('zacatecnik')">Začátečník (5 km)</button>
+        <button type="button" id="btn-filter-pokrocily" class="btn-secondary" onclick="filterPlans('pokrocily')">Pokročilý (10 km)</button>
+      </div>
+
+      <!-- Plán pro začátečníky: prvních 5 km -->
+      <div class="plan-card card" data-category="zacatecnik">
+        <h2>Plán: Prvních 5 km bez zastavení</h2>
+        <p><strong>Cíl:</strong> Zvládnout 5 km souvislého běhu během 8 týdnů.</p>
+        <p><strong>Týdenní režim:</strong> 3 tréninky týdně.</p>
+        <ul>
+          <li><strong>1.–2. týden:</strong> 5× (2 minuty lehký běh + 2 minuty svižná chůze).</li>
+          <li><strong>3.–5. týden:</strong> 4× (4 minuty běh + 1 minuta chůze).</li>
+          <li><strong>6.–8. týden:</strong> Postupné prodlužování souvislého běhu na 20, 25 a 30 minut.</li>
+        </ul>
+      </div>
+
+      <!-- Plán pro pokročilé: 10 km -->
+      <div class="plan-card card" data-category="pokrocily">
+        <h2>Plán: 10 km pod 50 minut</h2>
+        <p><strong>Cíl:</strong> Zlepšení aerobní kapacity a závodního tempa na 10 km trati.</p>
+        <p><strong>Týdenní režim:</strong> 4 tréninky týdně.</p>
+        <ul>
+          <li><strong>Úterý:</strong> Regenerační běh 6 km v zóně 2.</li>
+          <li><strong>Čtvrtek:</strong> Tempový běh nebo intervaly (např. 5× 1000 m v tempu 4:50 min/km).</li>
+          <li><strong>Sobota:</strong> Lehké proběhnutí 5 km + 4 rovinky do mírného kopce.</li>
+          <li><strong>Neděle:</strong> Dlouhý vytrvalostní běh 10–12 km v klidném tempu.</li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Boční panel se zásadou postupného tréninku -->
+    <aside>
+      <h2>Zásada postupu</h2>
+      <p>Nikdy nezvyšujte týdenní kilometráž o více než <strong>10 %</strong> oproti předchozímu týdnu. Předejdete tím zánětům okostice a přetížení šlach.</p>
+    </aside>
+  </div>
+
+  <!-- Tlačítko pro návrat na začátek stránky -->
+  <button type="button" id="btn-top" onclick="scrollToTop()">Nahoru</button>
+
+  <!-- Patička webu -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Běžecký Průvodce. Všechna práva vyhrazena. Statický web bez CMS.</p>
+    </div>
+  </footer>
+
+  <!-- Skripty stránky -->
+  <script src="js/script.js"></script>
+</body>
+</html>

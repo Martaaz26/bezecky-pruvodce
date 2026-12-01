@@ -1,0 +1,356 @@
+/* ==========================================================================
+   1. ZÁKLADNÍ NASTAVENÍ A RESET
+   ========================================================================== */
+/* Sdílené hodnoty umožňují upravit barvy a písmo na jednom místě. */
+:root {
+  --primary-color: #0d9488;       /* Hlavní barva odkazů a tlačítek */
+  --primary-hover: #0f766e;       /* Tmavší odstín při najetí myší */
+  --text-color: #1f2937;          /* Základní barva textu */
+  --bg-color: #f9fafb;            /* Pozadí celé stránky */
+  --surface-color: #ffffff;       /* Pozadí obsahových bloků */
+  --border-color: #e5e7eb;        /* Barva rámečků a oddělovačů */
+  --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* Základní písmo */
+}
+
+/* Sjednocení výchozích okrajů a rozměrů prvků napříč prohlížeči */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Základní písmo, barvy a rozložení stránky; flexbox drží patičku dole i při krátkém obsahu. */
+body {
+  font-family: var(--font-base);
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Hlavní nadpis stránky */
+h1 {
+  font-size: 1.85rem;
+  margin-bottom: 0.8rem;
+  color: #111827;
+}
+
+/* Nadpisy nižší úrovně používají zvýrazňovací barvu webu */
+h2 {
+  font-size: 1.35rem;
+  margin: 1.2rem 0 0.6rem;
+  color: var(--primary-color);
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1rem 0 0.4rem;
+  color: #111827;
+}
+
+/* Jednotné svislé odstupy textů a seznamů */
+p, ul, ol {
+  margin-bottom: 1rem;
+}
+
+/* Vzhled oddělovací čáry a odsazení položek seznamů */
+hr {
+  margin: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+ul, ol {
+  padding-left: 1.5rem;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Barva odkazu se při najetí mění na tmavší variantu hlavní barvy */
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   2. HLAVIČKA A NAVIGACE
+   ========================================================================== */
+header {
+  background-color: var(--surface-color);
+  border-bottom: 2px solid var(--border-color);
+  padding: 0.8rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Obsah hlavičky má maximální šířku, logo a navigaci skládá vedle sebe
+   a při nedostatku místa dovolí zalomení na další řádek. */
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* Logo tvoří obrázek a název webu zarovnané vedle sebe */
+.site-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-logo img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.site-logo span {
+  color: var(--primary-color);
+}
+
+/* Navigační položky jsou v řádku, bez odrážek a mohou se zalomit */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Odkazy navigace mají větší klikací plochu; aktivní odkaz se zvýrazní */
+nav a {
+  text-decoration: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  background-color: #f3f4f6;
+}
+
+nav a.active {
+  background-color: var(--primary-color);
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   3. VÍCESLOUFCOVÝ LAYOUT (FLEXBOX BEZ TABULEK)
+   ========================================================================== */
+.layout-container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+/* Hlavní obsah a panel jsou vedle sebe; obsah dostává trojnásobný prostor. */
+main {
+  flex: 3;
+}
+
+/* Boční panel je užší než hlavní obsah a při posunu zůstává přichycený pod hlavičkou. */
+aside {
+  flex: 1;
+  background: var(--surface-color);
+  padding: 1.2rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  align-self: flex-start;
+  position: sticky;
+  top: 5rem;
+}
+
+/* Jednotný bílý panel stránky s vnitřním odsazením, rámečkem a jemným stínem */
+.page-block {
+  background: var(--surface-color);
+  padding: 1.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 2rem;
+}
+
+/* Obrázek nikdy nepřesáhne šířku obsahu a zachová si původní poměr stran */
+.content-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  margin: 1rem 0;
+  display: block;
+}
+
+/* ==========================================================================
+   4. KOMPONENTY, TLAČÍTKA A FORMULÁŘE
+   ========================================================================== */
+/* Základní vzhled karet používaných pro plány a informační bloky */
+.card {
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  background-color: #fafafa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Stránka Technika má vnější panel bez karty, aby v něm mohly být samostatné karty */
+aside.technique-sidebar {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Samostatné bílé karty uvnitř postranního panelu Techniky */
+.sidebar-card {
+  background-color: var(--surface-color);
+}
+
+/* Filtry plánů jsou ve vodorovné řadě a při nedostatku místa se zalomí */
+.filter-buttons {
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Společný vzhled tlačítek včetně kurzoru a plynulé změny barvy */
+button {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Sekundární filtry jsou neutrální; vybraný filtr používá hlavní barvu */
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: var(--text-color);
+}
+
+.btn-secondary:hover {
+  background-color: #d1d5db;
+}
+
+.btn-secondary.active {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Každé pole formuláře má odstup od následujícího a vlastní popisek */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+/* Vstupy, rozbalovací nabídky a textová zpráva sdílejí velikost a vzhled */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+textarea {
+  /* Uživatel může upravit výšku zprávy, ne však její šířku */
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Skrytý panel se zobrazí JavaScriptem po výpočtu nebo odeslání formuláře */
+.result-box {
+  display: none;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 0.8rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Tlačítko je skryté do chvíle, než ho JavaScript zobrazí při posunu stránky */
+#btn-top {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Patička má oddělovací linku; vnitřní obsah je omezen šířkou a zarovnán na střed */
+footer {
+  background-color: var(--surface-color);
+  border-top: 1px solid var(--border-color);
+  padding: 1.2rem 1rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ==========================================================================
+   5. RESPONZIVITA (800x600 A MOBILNÍ ZAŘÍZENÍ)
+   ========================================================================== */
+@media (max-width: 800px) {
+  /* Na obrazovkách do 800 px se sloupce změní na řádky pod sebou
+     a boční panel přestane být přichycený při posouvání. */
+  .layout-container {
+    flex-direction: column;
+    margin: 1rem auto;
+  }
+  aside {
+    position: static;
+    align-self: stretch;
+  }
+}

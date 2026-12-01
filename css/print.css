@@ -1,0 +1,47 @@
+/* ==========================================================================
+    TISKOVÝ STYL DLE ZADÁNÍ
+   ========================================================================== */
+@media print {
+  /* Tisk používá bílé pozadí, černý text a jednotky vhodné pro tiskárnu */
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 12pt;
+  }
+
+  /* Navigace a ovládací prvky se do tisku nezahrnují */
+  header, nav, aside, footer, button, .filter-buttons, #btn-top {
+    display: none !important;
+  }
+
+  /* Obsah při tisku využije šířku stránky bez rámečků, stínů a odsazení */
+  .layout-container, main, .page-block {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  /* Pseudo-prvek přidá nad obsah identifikaci zdroje vytištěné stránky */
+  main::before {
+    content: "Běžecký Průvodce - Vytištěno z webové prezentace";
+    display: block;
+    font-size: 10pt;
+    color: #555555;
+    border-bottom: 1px solid #cccccc;
+    margin-bottom: 15pt;
+    padding-bottom: 5pt;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+}

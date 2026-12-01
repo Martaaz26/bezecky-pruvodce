@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online kalkulačka běžeckého tempa a průměrné rychlosti.">
+  <title>Běžecký Průvodce | Kalkulačka tempa</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Hlavička webu a hlavní navigace -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="images/logo.svg" alt="Logo Běžecký Průvodce" width="40" height="40">
+        <span>Běžecký Průvodce</span>
+      </a>
+      <nav aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="plany.html">Tréninkové plány</a></li>
+          <li><a href="technika.html">Technika</a></li>
+          <li><a href="kalkulacka.html" class="active">Kalkulačka tempa</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Kalkulačka tempa a doplňující informace -->
+  <div class="layout-container">
+    <!-- Formulář kalkulačky a orientační přehled -->
+    <main class="page-block">
+      <h1>Kalkulačka běžeckého tempa</h1>
+      <p>Zadejte plánovanou vzdálenost v kilometrech a celkový čas v minutách. Nástroj vám okamžitě spočítá průměrné tempo na kilometr (min/km) i průměrnou rychlost (km/h).</p>
+
+      <form onsubmit="calculatePace(event)">
+        <div class="form-group">
+          <label for="distance">Vzdálenost (v kilometrech, např. 5 nebo 10):</label>
+          <input type="number" id="distance" step="0.1" min="0.1" required placeholder="např. 10">
+        </div>
+
+        <div class="form-group">
+          <label for="time">Celkový čas (v minutách):</label>
+          <input type="number" id="time" step="0.1" min="0.1" required placeholder="např. 50">
+        </div>
+
+        <button type="submit">Vypočítat tempo</button>
+      </form>
+
+      <div id="calc-result" class="result-box"></div>
+
+      <h2>Orientační přehled časů a temp</h2>
+      <ul>
+        <li><strong>3 km za 15:00</strong> = tempo 5:00 min/km (12,0 km/h)</li>
+        <li><strong>5 km za 27:30</strong> = tempo 5:30 min/km (10,9 km/h)</li>
+        <li><strong>10 km za 60:00</strong> = tempo 6:00 min/km (10,0 km/h)</li>
+        <li><strong>15 km za 1:37:30</strong> = tempo 6:30 min/km (9,2 km/h)</li>
+      </ul>
+    </main>
+
+    <!-- Vysvětlení běžeckého tempa -->
+    <aside>
+      <h2>Co je to tempo?</h2>
+      <p>Běžci neměří svůj výkon v km/h, ale v <strong>tempu</strong> – tedy za kolik minut a sekund uběhnou jeden kilometr.</p>
+    </aside>
+  </div>
+
+  <!-- Tlačítko pro návrat na začátek stránky -->
+  <button type="button" id="btn-top" onclick="scrollToTop()">Nahoru</button>
+
+  <!-- Patička webu -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Běžecký Průvodce. Všechna práva vyhrazena. Statický web bez CMS.</p>
+    </div>
+  </footer>
+
+  <!-- Skripty stránky -->
+  <script src="js/script.js"></script>
+</body>
+</html>
